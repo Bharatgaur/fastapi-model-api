@@ -16,7 +16,7 @@ import joblib
 import os
 
 print("=" * 60)
-print("  RTAI-242P | Practical 8 — Model Training")
+print("Model Training")
 print("=" * 60)
 
 # ─────────────────────────────────────────────
@@ -89,7 +89,7 @@ clf.fit(X_train, y_train)
 y_pred   = clf.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 
-print(f"\n      ✅ Accuracy : {accuracy:.4f}  ({accuracy*100:.2f}%)")
+print(f"\n      Accuracy : {accuracy:.4f}  ({accuracy*100:.2f}%)")
 print("\n      Classification Report:")
 print(classification_report(y_test, y_pred, target_names=["Not Survived","Survived"]))
 
