@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "fastapi-model-api — Titanic API",
+    "_postman_id": "fastapi-model-api-collection",
+    "description": "All endpoints for the Titanic Survival Predictor FastAPI service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/health",
+        "description": "Check if API is running."
+      }
+    },
+    {
+      "name": "2. Train Model",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/train",
+        "description": "Train the RandomForest model on Titanic data."
+      }
+    },
+    {
+      "name": "3. Model Info",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/model-info",
+        "description": "View model parameters and features."
+      }
+    },
+    {
+      "name": "4. Predict — Likely Survived (1st class female)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/predict",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pclass\": 1,\n  \"sex\": \"female\",\n  \"age\": 29.0,\n  \"sibsp\": 0,\n  \"parch\": 0,\n  \"fare\": 211.3,\n  \"embarked\": \"S\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Predict — Likely Not Survived (3rd class male)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/predict",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pclass\": 3,\n  \"sex\": \"male\",\n  \"age\": 22.0,\n  \"sibsp\": 1,\n  \"parch\": 0,\n  \"fare\": 7.25,\n  \"embarked\": \"S\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Batch Prediction (3 passengers)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/predict-batch",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"passengers\": [\n    {\"pclass\": 1, \"sex\": \"female\", \"age\": 35, \"sibsp\": 1, \"parch\": 0, \"fare\": 83.5, \"embarked\": \"S\"},\n    {\"pclass\": 3, \"sex\": \"male\",   \"age\": 20, \"sibsp\": 0, \"parch\": 0, \"fare\": 7.8,  \"embarked\": \"Q\"},\n    {\"pclass\": 2, \"sex\": \"female\", \"age\": 27, \"sibsp\": 0, \"parch\": 2, \"fare\": 26.25,\"embarked\": \"S\"}\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Validation Error Demo",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8000/predict",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pclass\": 5,\n  \"sex\": \"unknown\",\n  \"age\": 25,\n  \"sibsp\": 0,\n  \"parch\": 0,\n  \"fare\": 50,\n  \"embarked\": \"S\"\n}"
+        },
+        "description": "This should return a 422 Validation Error."
+      }
+    }
+  ]
+}
